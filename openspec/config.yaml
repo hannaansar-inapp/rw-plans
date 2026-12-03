@@ -1,32 +1,43 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Realworld "Conduit" is a workspace of four member repositories: `backend`
+  (Node/Express + TypeScript, Nx, Prisma 4 on PostgreSQL), `frontend`
+  (React 16 / Redux 3 / react-router 4 / superagent, Create React App with
+  react-scripts 1.1.1), `devops` (manual release runbooks and the pre-release
+  test gate) and `qa` (black-box acceptance and performance verification).
+  Specs in this store are named for their repository: `backend-*`,
+  `frontend-*`, `devops-*`, `qa-*`; cross-repository specs use `shared-*`.
+  API changes are additive: new endpoints and new response fields only, never
+  a renamed or removed field. The reader is identified by the existing JWT;
+  a user id never comes from a path, query or body. Uniqueness and referential
+  rules are enforced by the database. Migrations are additive and ship with a
+  paired down script; deployment is manual, database before backend before
+  frontend. Do not add a runtime dependency, logger library, test runner or CI
+  system unless an accepted ADR covers it. The reading-list feature is governed
+  by ADR-001 (explicit ReadingListEntry model), ADR-002 (additive migration with
+  down script), ADR-003 (API shape and `inReadingList`) and ADR-004 (failure
+  logging and pre-release test gate).
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+rules:
+  proposal:
+    - Name the member repository the change is built in and the requirement IDs it serves.
+    - State explicitly whether the change adds an API endpoint, a response field, a database table, or UI, and confirm it is additive.
+    - Cite the governing ADRs, or state that none governs the change.
+    - List what is out of scope, especially adjacent fixes the requirement defers (profile page-size bug, JWT fallback secret, hardcoded API root, favouritedBy over-fetch).
+  specs:
+    - Use observable SHALL requirements with Given/When/Then scenarios.
+    - Include authentication (401), missing-or-invisible article (404), idempotency and empty-state scenarios wherever the requirement defines them.
+    - For UI work, cite the SCR- and CMP- identifiers from docs/design/ui-inventory.md and the RS- identifiers the screen demonstrates; do not restate the visual design.
+    - For data work, include a scenario proving the constraint is enforced by the database, not only by application code.
+  design:
+    - Honour ADR-001 to ADR-004; do not re-decide their subject matter.
+    - Route every article response through articleMapper so a new field appears on get, list, feed, create, update, favourite and unfavourite.
+    - Keep the reader id from req.auth.user.id and reuse the existing demo-author-or-self visibility rule.
+    - Reference design tokens by var(--token); no colour literals outside conduit-tokens.css.
+  tasks:
+    - Keep tasks small enough to verify independently.
+    - Include the tests the change needs, including service/API tests, DB-backed tests for constraints and cascades, and component tests for UI state.
+    - Include the migration and its paired down script, or state that the change has no migration.
+    - Include accessibility checks (keyboard, aria-pressed, live-region announcement) for UI tasks.
+    - Include the documentation or runbook update a manual deployment needs.
