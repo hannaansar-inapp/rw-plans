@@ -1,7 +1,7 @@
 # 003. Reading-list API shape and the `inReadingList` field
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 The app needs add, remove and list endpoints, and saved state on every article response (FR-001…FR-005). Existing responses may only gain fields (NFR-COMPAT-001). Article responses come from `article.mapper.ts` for get, list, feed, create and update, but favourite and unfavourite build their own (`article.service.ts:562-652`). Lists include full `favoritedBy` rows (RISK-001). `/articles/feed` shows that fixed paths ahead of `/:slug` are the convention. No new external boundary or identity integration is introduced.

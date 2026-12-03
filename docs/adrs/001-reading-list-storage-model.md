@@ -1,7 +1,7 @@
 # 001. Store reading-list saves in an explicit ReadingListEntry model
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 Saves need a saved-at value, order by it, be unique per (reader, article), and vanish when the article is deleted (FR-003, FR-008, FR-009, NFR-DATA-001). Existing favourites use Prisma's implicit many-to-many `_UserFavorites`, which has no timestamp (`schema.prisma:22,51`; initial migration lines 57-108). Users cannot be deleted through the app today (DEC-002). No prior ADRs exist.

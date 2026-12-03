@@ -1,7 +1,7 @@
 # 002. Additive-only migration with a paired down script
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 NFR-DEPLOY-001 requires the data change to apply on a clean database and roll back without losing existing data. Prisma Migrate has no down migrations, and the repo has no rollback tooling (`backend/README.md:33-46,73` runs `prisma migrate deploy` at start). DEC-005 is open for the Architect. Deployment is manual, so there is no pipeline to enforce a rollback.

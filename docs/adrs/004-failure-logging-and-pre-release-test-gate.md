@@ -1,7 +1,7 @@
 # 004. Failure logging and a pre-release test gate
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 NFR-OBS-001 requires failed adds and removes to be logged with the reader and article. The only logging today is `console.info` at `main.ts:56`. NFR-TEST-001 requires tests to run before release, but the repo has no CI, the one e2e test is stale (`e2e/src/server/server.spec.ts:3-9`) and the frontend has no tests (DEC-006, DEC-007). Deployment is manual.
