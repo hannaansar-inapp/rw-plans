@@ -1,0 +1,9 @@
+{
+  "verdict": "COMPLETE",
+  "change": "cap-5-save-toggle-on-article-lists-and-the-article-page",
+  "artifacts": 4,
+  "tasks": 30,
+  "validation": "pass",
+  "tests": "18/18 passing",
+  "observedAt": "2026-12-04T07:05:38Z"
+}
