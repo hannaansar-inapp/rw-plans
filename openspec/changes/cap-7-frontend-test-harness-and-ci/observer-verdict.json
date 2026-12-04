@@ -1,0 +1,9 @@
+{
+  "verdict": "COMPLETE",
+  "change": "cap-7-frontend-test-harness-and-ci",
+  "artifacts": 3,
+  "tasks": 16,
+  "validation": "pass",
+  "tests": "62/62 passing",
+  "observedAt": "2026-12-04T09:00:16Z"
+}
