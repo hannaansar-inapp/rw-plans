@@ -85,15 +85,6 @@ New action types `READING_LIST_ADDED` and `READING_LIST_REMOVED` SHALL update `a
 - **WHEN** the action arrives with `action.error`
 - **THEN** the reducers keep the previous `inReadingList` values, set the usual error state, and do not remove an entry
 
-## Modified Requirements
-
-### Requirement: Article list reducer handles reading-list actions
-The `articleList` reducer SHALL handle `READING_LIST_ADDED` and `READING_LIST_REMOVED` actions.
-
 #### Scenario: Existing favourite actions continue to work
 - **WHEN** a favourite action is dispatched
 - **THEN** the reducer updates the favourite state without affecting `inReadingList`
-
-#### Scenario: Reading-list actions update in place
-- **WHEN** `READING_LIST_ADDED` or `READING_LIST_REMOVED` is dispatched
-- **THEN** matching articles in `articleList.articles` are updated in place without a reload
