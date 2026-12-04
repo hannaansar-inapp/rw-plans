@@ -1,0 +1,10 @@
+{
+  "verdict": "COMPLETE",
+  "change": "cap-8-manual-release-runbook-migration-drill-and-pre-release-gate",
+  "artifacts": 3,
+  "tasks": 15,
+  "validation": "pass",
+  "tests": "4/4 passing",
+  "observedAt": "2026-12-04T13:13:11Z",
+  "digest": "2aaff1460e2eb5aac9e63029e327b2f9"
+}
