@@ -5,5 +5,6 @@
   "tasks": 16,
   "validation": "pass",
   "tests": "62/62 passing",
-  "observedAt": "2026-12-04T09:00:16Z"
+  "observedAt": "2026-12-04T09:00:16Z",
+  "digest": "bf082b778927e0af16dd91bd20e0ebb57b7e03a884c028d2d994e2afc47f2520"
 }
