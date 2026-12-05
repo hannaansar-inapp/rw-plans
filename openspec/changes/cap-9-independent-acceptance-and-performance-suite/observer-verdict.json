@@ -1,9 +1,9 @@
 {
   "verdict": "COMPLETE",
   "change": "cap-9-independent-acceptance-and-performance-suite",
-  "artifacts": 3,
-  "tasks": 26,
+  "artifacts": 4,
+  "tasks": 36,
   "validation": "pass",
   "tests": "36/36 passing",
-  "observedAt": "2026-12-05T04:48:30Z"
+  "observedAt": "2026-12-05T12:53:02Z"
 }
