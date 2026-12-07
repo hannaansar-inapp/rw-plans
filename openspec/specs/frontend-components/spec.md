@@ -8,6 +8,9 @@
      sub-components, and 4 Home sub-components. All directly readable, behaviors
      are concrete React rendering and Redux dispatch logic. -->
 
+## Purpose
+Describes the React 16 + Redux 3 + react-router 4 frontend component library for the Conduit publishing application, including App Shell, article display, user authentication, and navigation. Each component maps to source code in `src/components/` with concrete rendering and Redux dispatch logic.
+
 ## EXISTING Requirements
 
 ---
