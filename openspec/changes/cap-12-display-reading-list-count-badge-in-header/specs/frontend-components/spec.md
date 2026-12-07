@@ -57,18 +57,18 @@ The badge SHALL use design tokens from `conduit-tokens.css` for all styling: `va
 
 ## MODIFIED Requirements
 
-### Requirement: Header renders logged-in navigation with user profile link
+#### Requirement: Header renders logged-in navigation with user profile link
 
 The Header component SHALL render a `<LoggedInView>` when `currentUser` is present, showing links to Home, New Post (`/editor`), **Reading list** (with count badge), Settings (`/settings`), and the user's profile page (`/@{username}`) with their avatar image.
 
-#### Scenario: Logged in user sees profile link with avatar
+##### Scenario: Logged in user sees profile link with avatar
 
 - **GIVEN** `currentUser: { username: 'jane', image: 'https://...' }`
 - **WHEN** the Header renders
 - **THEN** the navigation includes a link to `/@jane` with an `<img>` of the user's avatar
 - **AND** the navigation includes a "Reading list" link with an optional count badge between New Post and Settings
 
-#### Scenario: Reading list link with badge
+##### Scenario: Reading list link with badge
 
 - **GIVEN** `currentUser` is present and `readingListCount` is 5
 - **WHEN** the Header renders
