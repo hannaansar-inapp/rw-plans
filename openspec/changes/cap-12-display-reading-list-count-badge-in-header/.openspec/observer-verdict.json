@@ -1,0 +1,10 @@
+{
+  "verdict": "COMPLETE",
+  "change": "cap-12-display-reading-list-count-badge-in-header",
+  "artifacts": 4,
+  "tasks": 17,
+  "validation": "pass",
+  "tests": "72/72 passing",
+  "observedAt": "2026-12-07T09:31:57Z",
+  "digest": "e734347aca16491902ef295a5f6c4ac53a750b701f860bf2b8a54cc8e59415e9"
+}
